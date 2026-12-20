@@ -4,9 +4,9 @@ export const metadata:Metadata={
   title:"Audrey | Portofolio Informatika & Creative Developer",
   description:"Portofolio Audrey Elizabeth Gracesia. Merangkai ide, membangun teknologi. Portfolio in Indonesian and English.",
   icons:{
-    icon:"/mascot/stand.webp",
-    shortcut:"/mascot/stand.webp",
-    apple:"/mascot/stand.webp",
+    icon:"/icon.png",
+    shortcut:"/icon.png",
+    apple:"/icon.png",
   },
 };
 export default function L({children}:{children:React.ReactNode}){return <html lang="id"><body className={f.className}>{children}</body></html>}
