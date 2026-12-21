@@ -6,7 +6,6 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUp,
-  Briefcase,
   Code2,
   GraduationCap,
   Github,
@@ -141,7 +140,6 @@ export default function Home() {
       "tentang",
       "keahlian",
       "proyek",
-      "pengalaman",
       "kontak",
     ];
 
@@ -162,13 +160,56 @@ export default function Home() {
     return () => window.removeEventListener("scroll", updatePageState);
   }, []);
 
+  useEffect(() => {
+    if (!window.AudioContext) return;
+
+    const audioContext = new window.AudioContext();
+    const playClick = (event: MouseEvent) => {
+      if (
+        !(event.target instanceof Element) ||
+        !event.target.closest('a, button, summary, input, select, [role="button"]')
+      ) {
+        return;
+      }
+
+      const playTone = () => {
+        const now = audioContext.currentTime;
+        const oscillator = audioContext.createOscillator();
+        const volume = audioContext.createGain();
+
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(660, now);
+        oscillator.frequency.exponentialRampToValueAtTime(440, now + 0.07);
+        volume.gain.setValueAtTime(0.1, now);
+        volume.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+        oscillator.connect(volume);
+        volume.connect(audioContext.destination);
+        oscillator.start(now);
+        oscillator.stop(now + 0.075);
+      };
+
+      if (audioContext.state === "suspended") {
+        void audioContext.resume().then(playTone, (error: unknown) => {
+          console.error("Could not resume click sound", error);
+        });
+      } else {
+        playTone();
+      }
+    };
+
+    document.addEventListener("click", playClick);
+    return () => {
+      document.removeEventListener("click", playClick);
+      void audioContext.close();
+    };
+  }, []);
+
   const assistantCopy = language === "id"
     ? {
         beranda: "Hai! Selamat datang di portfolio Audrey! Senang bisa bertemu kamu di sini.",
         tentang: "Yuk, kenalan lebih jauh dengan Audrey!",
         keahlian: "Ini beberapa teknologi yang sedang dan pernah dipelajari Audrey.",
         proyek: "Penasaran dengan project Audrey? Coba lihat hasil karyanya!",
-        pengalaman: "Setiap pengalaman memberikan kesempatan untuk belajar hal baru.",
         kontak: "Jangan ragu untuk menghubungi Audrey, ya!",
       }
     : {
@@ -176,7 +217,6 @@ export default function Home() {
         tentang: "Come learn more about Audrey!",
         keahlian: "These are some technologies Audrey is learning and has used.",
         proyek: "Curious about Audrey's projects? Explore the work!",
-        pengalaman: "Every experience is an opportunity to learn.",
         kontak: "Do not hesitate to reach out to Audrey!",
       };
 
@@ -185,7 +225,6 @@ export default function Home() {
     activeSection === "proyek" ? "coding" :
     activeSection === "tentang" ? "tablet" :
     activeSection === "keahlian" ? "thinking" :
-    activeSection === "pengalaman" ? "cheering" :
     activeSection === "kontak" ? "relax" :
     "waving";
 
@@ -267,7 +306,7 @@ export default function Home() {
       <main className="mx-auto max-w-7xl overflow-x-clip px-5">
         <section
           id="beranda"
-          className="grid items-center gap-8 py-16 lg:grid-cols-2 lg:py-24"
+          className="relative grid items-center gap-8 py-16 lg:grid-cols-2 lg:py-24"
         >
           <Rv>
             <span className="inline-flex items-center gap-2 rounded-full border border-cy/40 px-4 py-2 text-xs tracking-wider text-aqua">
@@ -302,6 +341,37 @@ export default function Home() {
             </div>
           </Rv>
           <Mascot name="waving" alt={t.mascotAlt} floating className="w-full max-w-lg justify-self-center" />
+          <aside
+            aria-hidden="true"
+            className="pointer-events-none absolute left-[54%] top-[58%] z-10 hidden w-44 -translate-x-1/2 -translate-y-1/2 xl:block"
+          >
+            <div className="float">
+              <div className="rounded-t-lg border border-cy/40 bg-[#07172de8] p-3 shadow-[0_0_28px_#00C8F033] backdrop-blur-md">
+                <div className="mb-3 flex items-center justify-between">
+                  <div className="flex gap-1">
+                    <span className="h-1.5 w-1.5 rounded-full bg-rose-300/80" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-amber-200/80" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-300/80" />
+                  </div>
+                  <span className="font-mono text-[9px] text-bg">audrey.dev</span>
+                  <Code2 size={12} className="text-cy" />
+                </div>
+                <div className="space-y-1 font-mono text-[10px]">
+                  <p>
+                    <span className="text-violet-300">const</span>{" "}
+                    <span className="text-aqua">ideas</span> ={" "}
+                    <span className="text-emerald-300">&quot;code&quot;</span>;
+                  </p>
+                  <p>
+                    <span className="text-violet-300">build</span>(
+                    <span className="text-amber-200">future</span>);
+                  </p>
+                </div>
+              </div>
+              <div className="mx-auto h-2 w-[92%] rounded-b-md bg-gradient-to-r from-slate-400/20 via-slate-200/50 to-slate-400/20" />
+              <div className="mx-auto h-1 w-8 rounded-b bg-cy/30" />
+            </div>
+          </aside>
         </section>
 
         <section
@@ -374,35 +444,6 @@ export default function Home() {
             <p className="mb-8 mt-2 text-bg">{t.projectsDescription}</p>
           </Rv>
           <Projects language={language} detailsLabel={t.showDetails} />
-        </section>
-
-        <section id="pengalaman" className="py-16">
-          <Rv>
-            <T first={language === "id" ? "Pengalaman" : "Experience"} second={language === "id" ? "& Pengembangan" : "& Development"} />
-          </Rv>
-          <div className="mt-8 border-l border-cy/30 pl-6">
-            <Rv className="relative pb-8">
-              <span className="absolute -left-[31px] mt-1 flex h-3 w-3 rounded-full bg-cy shadow-[0_0_16px_#00C8F0]" />
-              <div className="glass p-5">
-                <div className="flex items-start gap-3">
-                  <Briefcase className="mt-0.5 shrink-0 text-cy" size={20} />
-                  <div>
-                    <p className="text-xs uppercase tracking-wider text-aqua">
-                      {language === "id" ? "Pendidikan & Praktikum" : "Academic & Practical Work"}
-                    </p>
-                    <h3 className="mt-1 font-bold">
-                      {language === "id" ? "Mahasiswa Informatika" : "Informatics Student"}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-bg">
-                      {language === "id"
-                        ? "Mengembangkan pemahaman melalui mata kuliah, praktikum, dan proyek perangkat lunak, termasuk pengembangan web, API, pengujian, dan basis data."
-                        : "Building knowledge through coursework, practical sessions, and software projects covering web development, APIs, testing, and databases."}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </Rv>
-          </div>
         </section>
 
         <section
