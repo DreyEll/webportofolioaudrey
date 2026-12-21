@@ -440,7 +440,7 @@ export default function Home() {
 
         <section id="proyek" className="py-16">
           <Rv>
-            <T first={t.projectsFirst} second={t.projectsSecond} />
+            <T first={t.projectsTitle} />
             <p className="mb-8 mt-2 text-bg">{t.projectsDescription}</p>
           </Rv>
           <Projects language={language} detailsLabel={t.showDetails} />

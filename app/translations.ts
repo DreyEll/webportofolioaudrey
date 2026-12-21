@@ -43,10 +43,13 @@ export const translations = {
       backend: "Backend & API",
       tools: "Tools",
     },
-    projectsFirst: "Proyek",
-    projectsSecond: "Pilihan",
+    projectsTitle: "Proyek",
     projectsDescription:
       "Lihat ringkasan proyek dan buka repositori atau demo yang tersedia.",
+    projectGroups: {
+      academic: "Proyek Kuliah",
+      personal: "Proyek Pribadi",
+    },
     contactHeading: "Punya Ide Menarik?",
     contactSubheading: "Yuk, Terhubung!",
     contactDescription:
@@ -100,10 +103,13 @@ export const translations = {
       backend: "Backend & APIs",
       tools: "Tools",
     },
-    projectsFirst: "Featured",
-    projectsSecond: "Projects",
+    projectsTitle: "Projects",
     projectsDescription:
       "Explore project summaries and open the available repositories or demos.",
+    projectGroups: {
+      academic: "Course Projects",
+      personal: "Personal Projects",
+    },
     contactHeading: "Have an Interesting Idea?",
     contactSubheading: "Let's Connect!",
     contactDescription:
