@@ -1,5 +1,6 @@
 @tailwind base;@tailwind components;@tailwind utilities;
 html{scroll-behavior:smooth;scroll-padding-top:80px}
+html,body{cursor:url("/assets/cursor.svg") 3 2,auto}
 body{background-color:#020817;background-image:radial-gradient(900px 500px at 80% 0,#0B294588,transparent),radial-gradient(700px 500px at 0 60%,#075B8533,transparent);color:#EAF7FF;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#62E8FF,transparent),radial-gradient(1px 1px at 120px 90px,#fff,transparent),radial-gradient(1.5px 1.5px at 200px 160px,#00C8F0,transparent);background-size:240px 200px}
 .fade{object-fit:contain}
@@ -20,3 +21,4 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;bac
 .back-top{position:fixed;left:18px;bottom:18px;z-index:40;display:grid;width:44px;height:44px;place-items:center;border:1px solid #00C8F066;border-radius:50%;background:#07172DDD;color:#62E8FF;box-shadow:0 8px 25px #02081799;backdrop-filter:blur(10px)}
 @keyframes assistant-in{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
 @media(max-width:640px){.bunny-assistant{right:8px;bottom:8px}.assistant-button .float{width:88px;height:88px}.assistant-bubble{width:min(230px,calc(100vw - 115px));margin-bottom:22px}.back-top{left:10px;bottom:10px;width:40px;height:40px}}
+a,button,summary,[role="button"],.cursor-pointer,.assistant-button,.assistant-close{cursor:url("/assets/cursor-pointer.svg") 8 4,pointer}

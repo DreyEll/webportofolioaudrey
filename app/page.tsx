@@ -231,7 +231,7 @@ export default function Home() {
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-cy/10 bg-mid/70 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
           <a href="#beranda" className="flex items-center gap-2 text-lg font-bold">
             <img
               src="/assets/mascot/bunny-hugging.png"
@@ -303,7 +303,7 @@ export default function Home() {
         )}
       </header>
 
-      <main className="mx-auto max-w-7xl overflow-x-clip px-5">
+      <main className="mx-auto max-w-6xl overflow-x-clip px-5">
         <section
           id="beranda"
           className="relative grid items-center gap-8 py-16 lg:grid-cols-2 lg:py-24"
@@ -343,7 +343,7 @@ export default function Home() {
           <Mascot name="waving" alt={t.mascotAlt} floating className="w-full max-w-lg justify-self-center" />
           <aside
             aria-hidden="true"
-            className="pointer-events-none absolute left-[54%] top-[58%] z-10 hidden w-44 -translate-x-1/2 -translate-y-1/2 xl:block"
+            className="pointer-events-none absolute left-[56%] top-[58%] z-10 hidden w-44 -translate-x-1/2 -translate-y-1/2 xl:block"
           >
             <div className="float">
               <div className="rounded-t-lg border border-cy/40 bg-[#07172de8] p-3 shadow-[0_0_28px_#00C8F033] backdrop-blur-md">
@@ -448,7 +448,7 @@ export default function Home() {
 
         <section
           id="kontak"
-          className="grid items-center gap-10 py-16 lg:grid-cols-[1.3fr_1fr]"
+          className="grid items-center gap-8 py-16 lg:grid-cols-[1.3fr_1fr] xl:gap-6"
         >
           <Rv>
             <h2 className="text-4xl font-extrabold md:text-5xl">
@@ -493,7 +493,9 @@ export default function Home() {
               })}
             </div>
           </Rv>
-          <Mascot name="relax" alt={t.mascotAlt} floating className="mx-auto w-full max-w-md" />
+          <div className="xl:-translate-x-16">
+            <Mascot name="relax" alt={t.mascotAlt} floating className="mx-auto w-full max-w-md" />
+          </div>
         </section>
       </main>
 
@@ -540,7 +542,7 @@ export default function Home() {
       )}
 
       <footer className="mt-10 border-t border-cy/15 bg-deep/60">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-8 text-sm md:flex-row">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 text-sm md:flex-row">
           <div className="flex items-center gap-3">
             <img
               src="/assets/mascot/bunny-hugging.png"
