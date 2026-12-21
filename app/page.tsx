@@ -5,6 +5,8 @@ import { motion } from "framer-motion";
 import {
   ArrowDown,
   ArrowRight,
+  ArrowUp,
+  Briefcase,
   Code2,
   GraduationCap,
   Github,
@@ -22,6 +24,21 @@ import { translations, type Language } from "./translations";
 const GH = "https://github.com/DreyEll";
 const LI = "https://www.linkedin.com/in/audrey-elizabeth-g-4a0a89311";
 const EM = "elizabethaudrey2006@gmail.com";
+
+const mascotFiles: Record<string, string> = {
+  coding: "bunny-coding.png",
+  stand: "bunny-idle.png",
+  waving: "bunny-waving.png",
+  thinking: "bunny-thinking.png",
+  tablet: "bunny-reading.png",
+  happy: "bunny-happy.png",
+  laptop: "bunny-laptop.png",
+  relax: "bunny-hugging.png",
+  sitting: "bunny-sitting.png",
+  cheering: "bunny-cheering.png",
+  sleepy: "bunny-sleepy.png",
+  coffee: "bunny-coffee.png",
+};
 
 const skillGroups = [
   ["languages", [["JavaScript", "javascript"], ["TypeScript", "typescript"], ["Python", "python"], ["Go", "go"]]],
@@ -75,7 +92,7 @@ const Mascot = ({
   floating?: boolean;
 }) => (
   <img
-    src={`/mascot/${name}.webp`}
+    src={`/assets/mascot/${mascotFiles[name]}`}
     alt={alt}
     className={`fade ${floating ? "float" : ""} ${className}`}
   />
@@ -91,6 +108,9 @@ const logoOverrides: Record<string, string> = {
 export default function Home() {
   const [language, setLanguage] = useState<Language>("id");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("beranda");
+  const [assistantOpen, setAssistantOpen] = useState(true);
+  const [showTop, setShowTop] = useState(false);
   const t = translations[language];
   const externalLink = { target: "_blank", rel: "noopener noreferrer" };
   const allSkills = skillGroups.flatMap(([group, entries]) =>
@@ -105,7 +125,7 @@ export default function Home() {
   const contacts = [
     [Mail, "Email", EM, `mailto:${EM}`],
     [Github, "GitHub", "github.com/DreyEll", GH],
-    [Linkedin, "LinkedIn", "audrey-elizabeth-g", LI],
+    [Linkedin, "LinkedIn", "audrey-elizabeth-g-4a0a89311", LI],
     [MapPin, t.location, "Indonesia", ""],
     [MessageCircle, t.availability, t.availabilityValue, ""],
     [Code2, t.role, t.roleValue, ""],
@@ -115,15 +135,69 @@ export default function Home() {
     document.documentElement.lang = language;
   }, [language]);
 
+  useEffect(() => {
+    const sectionIds = [
+      "beranda",
+      "tentang",
+      "keahlian",
+      "proyek",
+      "pengalaman",
+      "kontak",
+    ];
+
+    const updatePageState = () => {
+      setShowTop(window.scrollY > 600);
+      let current = sectionIds[0];
+      for (const id of sectionIds) {
+        const element = document.getElementById(id);
+        if (element && element.getBoundingClientRect().top <= 180) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    updatePageState();
+    window.addEventListener("scroll", updatePageState, { passive: true });
+    return () => window.removeEventListener("scroll", updatePageState);
+  }, []);
+
+  const assistantCopy = language === "id"
+    ? {
+        beranda: "Hai! Selamat datang di portfolio Audrey! Senang bisa bertemu kamu di sini.",
+        tentang: "Yuk, kenalan lebih jauh dengan Audrey!",
+        keahlian: "Ini beberapa teknologi yang sedang dan pernah dipelajari Audrey.",
+        proyek: "Penasaran dengan project Audrey? Coba lihat hasil karyanya!",
+        pengalaman: "Setiap pengalaman memberikan kesempatan untuk belajar hal baru.",
+        kontak: "Jangan ragu untuk menghubungi Audrey, ya!",
+      }
+    : {
+        beranda: "Hi! Welcome to Audrey's portfolio!",
+        tentang: "Come learn more about Audrey!",
+        keahlian: "These are some technologies Audrey is learning and has used.",
+        proyek: "Curious about Audrey's projects? Explore the work!",
+        pengalaman: "Every experience is an opportunity to learn.",
+        kontak: "Do not hesitate to reach out to Audrey!",
+      };
+
+  const assistantMessage = assistantCopy[activeSection as keyof typeof assistantCopy];
+  const assistantPose =
+    activeSection === "proyek" ? "coding" :
+    activeSection === "tentang" ? "tablet" :
+    activeSection === "keahlian" ? "thinking" :
+    activeSection === "pengalaman" ? "cheering" :
+    activeSection === "kontak" ? "relax" :
+    "waving";
+
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-cy/10 bg-mid/70 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5">
           <a href="#beranda" className="flex items-center gap-2 text-lg font-bold">
             <img
-              src="/mascot/stand.webp"
+              src="/assets/mascot/bunny-hugging.png"
               alt=""
-              className="h-9 w-9 rounded-full object-cover object-top"
+              className="h-9 w-9 object-contain"
             />
             Audrey
             <Rabbit size={16} className="text-cy" />
@@ -133,7 +207,7 @@ export default function Home() {
               <a
                 key={id}
                 href={`#${id}`}
-                className="transition hover:text-aqua first:text-cy"
+                className={`nav-link transition hover:text-aqua ${activeSection === id ? "active" : ""}`}
               >
                 {label}
               </a>
@@ -227,7 +301,7 @@ export default function Home() {
               </a>
             </div>
           </Rv>
-          <Mascot name="coding" alt={t.mascotAlt} floating className="w-full max-w-2xl justify-self-center" />
+          <Mascot name="waving" alt={t.mascotAlt} floating className="w-full max-w-lg justify-self-center" />
         </section>
 
         <section
@@ -302,6 +376,35 @@ export default function Home() {
           <Projects language={language} detailsLabel={t.showDetails} />
         </section>
 
+        <section id="pengalaman" className="py-16">
+          <Rv>
+            <T first={language === "id" ? "Pengalaman" : "Experience"} second={language === "id" ? "& Pengembangan" : "& Development"} />
+          </Rv>
+          <div className="mt-8 border-l border-cy/30 pl-6">
+            <Rv className="relative pb-8">
+              <span className="absolute -left-[31px] mt-1 flex h-3 w-3 rounded-full bg-cy shadow-[0_0_16px_#00C8F0]" />
+              <div className="glass p-5">
+                <div className="flex items-start gap-3">
+                  <Briefcase className="mt-0.5 shrink-0 text-cy" size={20} />
+                  <div>
+                    <p className="text-xs uppercase tracking-wider text-aqua">
+                      {language === "id" ? "Pendidikan & Praktikum" : "Academic & Practical Work"}
+                    </p>
+                    <h3 className="mt-1 font-bold">
+                      {language === "id" ? "Mahasiswa Informatika" : "Informatics Student"}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-bg">
+                      {language === "id"
+                        ? "Mengembangkan pemahaman melalui mata kuliah, praktikum, dan proyek perangkat lunak, termasuk pengembangan web, API, pengujian, dan basis data."
+                        : "Building knowledge through coursework, practical sessions, and software projects covering web development, APIs, testing, and databases."}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </Rv>
+          </div>
+        </section>
+
         <section
           id="kontak"
           className="grid items-center gap-10 py-16 lg:grid-cols-[1.3fr_1fr]"
@@ -353,13 +456,55 @@ export default function Home() {
         </section>
       </main>
 
+      <div className="bunny-assistant">
+        {assistantOpen && (
+          <div className="assistant-bubble" role="status" aria-live="polite">
+            <button
+              type="button"
+              className="assistant-close"
+              aria-label={language === "id" ? "Tutup pesan" : "Close message"}
+              onClick={() => setAssistantOpen(false)}
+            >
+              <X size={14} />
+            </button>
+            {assistantMessage}
+          </div>
+        )}
+        <button
+          type="button"
+          className="assistant-button"
+          aria-label={assistantOpen
+            ? language === "id" ? "Tutup maskot" : "Close mascot"
+            : language === "id" ? "Buka maskot" : "Open mascot"}
+          onClick={() => setAssistantOpen((open) => !open)}
+        >
+          <Mascot
+            name={assistantPose}
+            alt={t.mascotAlt}
+            floating
+            className="h-28 w-28 object-contain"
+          />
+        </button>
+      </div>
+
+      {showTop && (
+        <button
+          type="button"
+          className="back-top"
+          aria-label={language === "id" ? "Kembali ke atas" : "Back to top"}
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        >
+          <ArrowUp size={18} />
+        </button>
+      )}
+
       <footer className="mt-10 border-t border-cy/15 bg-deep/60">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-8 text-sm md:flex-row">
           <div className="flex items-center gap-3">
             <img
-              src="/mascot/stand.webp"
+              src="/assets/mascot/bunny-hugging.png"
               alt=""
-              className="h-10 w-10 rounded-full object-cover object-top"
+              className="h-10 w-10 object-contain"
             />
             <span className="font-semibold">Audrey Elizabeth Gracesia</span>
           </div>
